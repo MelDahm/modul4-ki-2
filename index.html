@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KI in meinem BG | FT aktiv gestalten</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1a1a1a;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      padding: 0 1.25rem;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3.5rem 0 4rem;
+    }
+
+    /* Header */
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #b85c3a;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      line-height: 1.3;
+      color: #1a1a1a;
+      margin-bottom: 1.1rem;
+    }
+
+    .intro {
+      font-size: 0.97rem;
+      color: #555;
+      max-width: 560px;
+      margin-bottom: 2.8rem;
+      line-height: 1.7;
+    }
+
+    /* Section heading */
+    h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    /* Link list */
+    .links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .links li {
+      border-bottom: 1px solid #ebebeb;
+      padding: 1.6rem 0;
+    }
+
+    .links li:first-child {
+      padding-top: 0;
+    }
+
+    .links a {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .links a:hover .link-title {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .link-title {
+      font-family: 'Source Serif 4', serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #c0643b;
+      margin-bottom: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .link-author {
+      font-size: 0.8rem;
+      color: #999;
+      margin-bottom: 0.6rem;
+      font-weight: 500;
+    }
+
+    .link-desc {
+      font-size: 0.93rem;
+      color: #444;
+      line-height: 1.65;
+    }
+
+    /* Highlight for first card */
+    .links li.featured {
+      background: #fdf7f2;
+      margin: 0 -1.2rem;
+      padding: 1.6rem 1.2rem;
+      border-radius: 6px;
+      border-bottom: none;
+      margin-bottom: 0.5rem;
+    }
+
+    .featured-badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #c07a3a;
+      background: rgba(192, 122, 58, 0.1);
+      padding: 0.18rem 0.55rem;
+      border-radius: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Reflection box */
+    .reflection {
+      background: #fdf7f2;
+      border-left: 3px solid #c0643b;
+      border-radius: 0 6px 6px 0;
+      padding: 1rem 1.2rem;
+      margin: 1.2rem 0 0 0;
+    }
+
+    .reflection-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #c07a3a;
+      margin-bottom: 0.4rem;
+    }
+
+    .reflection p {
+      font-size: 0.93rem;
+      color: #444;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* PDF section */
+    .pdf-section {
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid #ebebeb;
+    }
+
+    .pdf-section h2 {
+      margin-bottom: 0.6rem;
+    }
+
+    .pdf-desc {
+      font-size: 0.93rem;
+      color: #555;
+      line-height: 1.65;
+      margin-bottom: 1.4rem;
+      max-width: 540px;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #c0643b;
+      color: #ffffff;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: #a8532f;
+    }
+
+    .download-btn svg {
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 2.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid #ebebeb;
+      font-size: 0.83rem;
+      color: #999;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 2.2rem 0 3rem;
+      }
+
+      .links li.featured {
+        margin: 0 -0.8rem;
+        padding: 1.4rem 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <span class="tag">Modul 4 · Selbstlerneinheit</span>
+      <h1>KI in meinem BG&nbsp;|&nbsp;FT aktiv gestalten</h1>
+      <p class="intro">
+        Diese Seite begleitet dich durch die Selbstlerneinheit vor unserer Videokonferenz.
+        Du findest hier ausgewählte Impulse und Materialien zum Erkunden, Lesen und
+        Nachdenken – ganz in deinem eigenen Tempo.
+      </p>
+    </header>
+
+    <h2>Weiterführende Links</h2>
+
+    <ul class="links">
+
+      <li class="featured">
+        <a href="https://alice.taskcards.app/#/board/42d7cd96-5f64-4fe6-afea-ce8d7a6e80aa?token=109ff9a3-0900-4603-9f38-4cba246e5697" target="_blank" rel="noopener">
+          <span class="featured-badge">Zum Ausprobieren</span>
+          <div class="link-title">Lerntheke zum Erkunden | Was möchtest du ausprobieren?</div>
+          <div class="link-author">Melanie Dahm · Taskcard mit praktischen Impulsen</div>
+          <p class="link-desc">
+            Hier stelle ich dir eine digitale Lerntheke mit Erkundungsmaterial zur Verfügung.
+            Es sind vor allem kontra-intuitive Zugänge zur Interaktion mit KI-Sprachmodellen,
+            die dabei als Resonanz- statt als Antwortmaschine eingeordnet werden.
+            Selbstbestimmtes und vertieftes Lernen kommt anstelle von Abkürzung und
+            Automatisierung in den Fokus.
+          </p>
+        </a>
+        <div class="reflection">
+          <div class="reflection-label">Reflexionsfrage</div>
+          <p>Was habe ich ausprobiert — und was hat mich dabei überrascht oder zum Nachdenken gebracht?</p>
+        </div>
+      </li>
+
+      <li>
+        <a href="https://www.manuelflick.de/blog/aktiv-framework" target="_blank" rel="noopener">
+          <div class="link-title">AKTIV-Framework zur Integration von KI in Schule und Unterricht</div>
+          <div class="link-author">Manuel Flick · manuelflick.de</div>
+          <p class="link-desc">
+            In seinem AKTIV-Framework gibt Manuel Flick eine sehr praxisnahe Hilfestellung,
+            wie wir in einem Bildungsgang, in einem Fachteam oder in einer Schule eine
+            gemeinsame Strategie für das Lehren und Lernen mit KI umsetzen können.
+          </p>
+        </a>
+        <div class="reflection">
+          <div class="reflection-label">Reflexionsfrage</div>
+          <p>Was nimmst du aus dem AKTIV-Framework mit — und was könnte ein realistischer nächster Schritt für dein BG / FT sein?</p>
+        </div>
+      </li>
+
+    </ul>
+
+    <!-- PDF Download Section -->
+    <div class="pdf-section">
+      <h2>Vorbereitung auf die Videokonferenz</h2>
+      <p class="pdf-desc">
+        Lade dir den Reflexionsbogen herunter und bearbeite ihn vor der Videokonferenz.
+        Er hilft dir, die Situation in deinem BG / FT einzuschätzen und gut vorbereitet
+        in den gemeinsamen Austausch zu gehen.
+      </p>
+      <a class="download-btn" href="https://meldahm.github.io/modul4-ki/Reflexionsbogen.pdf" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Reflexionsbogen herunterladen
+      </a>
+    </div>
+
+    <footer>
+      Zusammengestellt von <strong>Melanie Dahm</strong> am 02. April 2026 ·
+      Selbstlerneinheit Modul 4 | Qualifizierung Bildungsgang- und Fachteamleitung
+    </footer>
+
+  </div>
+</body>
+</html>
